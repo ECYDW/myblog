@@ -1,16 +1,19 @@
 name: Deploy to Pages Branch
 
 on:
-  # 每次推送到 `main` 分支时触发这个"工作流程"
-  # 如果你使用了别的分支名，请按需将 `main` 替换成你的分支名
+  # 每次推送到 main 分支时触发
   push:
     branches: [ main ]
-  # 允许你在 GitHub 上的 Actions 标签中手动触发此"工作流程"
+  # 允许在 Actions 页面手动触发
   workflow_dispatch:
 
-# 需要写入权限来推送到pages分支
+# 需要写入权限来推送到 pages 分支
 permissions:
   contents: write
+
+concurrency:
+  group: deploy-pages-branch
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -21,31 +24,35 @@ jobs:
         with:
           submodules: true  # 支持 Git Submodule 模式
           token: ${{ secrets.GITHUB_TOKEN }}  # 自动访问同账号下的私有仓库
-      
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          run_install: false
-          
+          # 本项目（Astro 6 / Mizuki）要求 Node.js >= 22，写 20 会构建失败
+          node-version: "22"
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      
+
       - name: Build site
-        run: pnpm run build
+        run: |
+          pnpm exec astro build
+          # 搜索索引；失败不影响主站
+          pnpm exec pagefind --site dist || true
         env:
-          # 如果需要启用内容分离,取消以下注释并配置
+          NODE_ENV: production
+          # 如果启用内容分离，取消以下注释并配置
           # ENABLE_CONTENT_SYNC: true
           # CONTENT_REPO_URL: ${{ secrets.CONTENT_REPO_URL }}
           # USE_SUBMODULE: true
-      
+
       - name: Deploy to pages branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          branch: pages # 部署到pages分支
-          folder: dist # Astro默认构建输出目录
-          clean: true # 清理目标分支中的旧文件
+          branch: pages  # 部署到 pages 分支
+          folder: dist   # Astro 默认构建输出目录
+          clean: true    # 清理目标分支中的旧文件
