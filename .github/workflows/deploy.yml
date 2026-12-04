@@ -43,6 +43,9 @@ jobs:
           pnpm exec astro build
           # 搜索索引；失败不影响主站
           pnpm exec pagefind --site dist || true
+          # 关键：资源目录是 _astro（下划线开头），
+          # 不加 .nojekyll 会被 GitHub Pages 的 Jekyll 忽略，导致 CSS/JS 全部 404
+          touch dist/.nojekyll
         env:
           NODE_ENV: production
           # 如果启用内容分离，取消以下注释并配置
