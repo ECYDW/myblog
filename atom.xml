@@ -5,12 +5,12 @@
   <link href="https://ecydw.github.io/myblog/" rel="alternate" type="text/html"/>
   <link href="https://ecydw.github.io/myblog/atom.xml" rel="self" type="application/atom+xml"/>
   <id>https://ecydw.github.io/myblog/</id>
-  <updated>2026-12-04T07:37:58.966Z</updated>
+  <updated>2026-12-04T07:39:58.025Z</updated>
   <language>zh_CN</language>
   <entry>
     <title>《亚托莉～我挚爱的时光》——被海风与夕阳照亮的永恒约定</title>
-    <link href="https://ecydw.github.io/posts/my_se_blog/" rel="alternate" type="text/html"/>
-    <id>https://ecydw.github.io/posts/my_se_blog/</id>
+    <link href="https://ecydw.github.io/myblog/posts/my_se_blog/" rel="alternate" type="text/html"/>
+    <id>https://ecydw.github.io/myblog/posts/my_se_blog/</id>
     <published>2026-06-15T00:00:00.000Z</published>
     <updated>2026-06-15T00:00:00.000Z</updated>
     <summary>从初见的心动，到游戏与动画的双重感动，亚托莉的故事，是刻在心底里、永远不会褪色的夏天。</summary>
@@ -67,8 +67,8 @@
   </entry>
   <entry>
     <title>从零搭建个人博客的碎碎念</title>
-    <link href="https://ecydw.github.io/posts/my_first_blog/" rel="alternate" type="text/html"/>
-    <id>https://ecydw.github.io/posts/my_first_blog/</id>
+    <link href="https://ecydw.github.io/myblog/posts/my_first_blog/" rel="alternate" type="text/html"/>
+    <id>https://ecydw.github.io/myblog/posts/my_first_blog/</id>
     <published>2026-06-14T00:00:00.000Z</published>
     <updated>2026-06-14T00:00:00.000Z</updated>
     <summary>记录第一次搭建个人博客的全过程，从选主题、改配置到部署上线，踩过的坑和心得都在这里了</summary>
