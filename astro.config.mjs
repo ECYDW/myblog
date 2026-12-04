@@ -32,9 +32,15 @@ import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkFixGithubAdmonitions } from "./src/plugins/remark-fix-github-admonitions.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 
+// 站点部署在 https://<user>.github.io/myblog/ 这类子路径下，
+// 必须把路径前缀作为 base，否则 /_astro 等资源全部 404（页面白屏无样式）。
+// 从 siteConfig.siteURL 自动推导，以后换域名只改 siteConfig 即可。
+const SITE_BASE = new URL(siteConfig.siteURL).pathname.replace(/\/+$/, "") || "/";
+
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.siteURL,
+	base: SITE_BASE,
 	trailingSlash: "always",
 
 	output: "static",
