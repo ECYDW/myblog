@@ -10,16 +10,23 @@ const config = {
 	el: "#tcomment",
 	path: Astro.props.path,
 };
+
+// 站点可能部署在子路径（如 /myblog/），SDK 必须带上 base 前缀，
+// 否则绝对路径 /assets/js/... 会 404，评论永远是空白。
+const basePath = import.meta.env.BASE_URL;
 ---
 
 <div id="twikoo-container" class="twikoo-container">
 	<div id="tcomment"></div>
 </div>
 
-<script is:inline define:vars={{ config }}>
+<script is:inline define:vars={{ config, basePath }}>
 	(function () {
 		const TWIKOO_CONTAINER_ID = "twikoo-container";
-		const TWIKOO_SCRIPT_URL = "/assets/js/twikoo.all.min.js";
+		const BASE_PREFIX = basePath.endsWith("/")
+			? basePath.slice(0, -1)
+			: basePath;
+		const TWIKOO_SCRIPT_URL = `${BASE_PREFIX}/assets/js/twikoo.all.min.js`;
 		const ROOT_MARGIN = "200px";
 
 		let observer = null;
