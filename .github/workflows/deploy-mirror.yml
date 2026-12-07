@@ -1,6 +1,6 @@
 name: Deploy Mirror to GitHub Pages
 
-# 镜像站专用：GitHub Pages 项目页地址是 https://ECYDW.github.io/myblog/
+# 镜像站专用：GitHub Pages 项目页地址是 https://ecydw.github.io/myblog/
 # 资源必须带 /myblog 前缀，所以用 --base /myblog 单独构建一份，
 # 主站（Cloudflare / 543902.xyz）不经过这里，保持根路径构建。
 on:
@@ -39,8 +39,8 @@ jobs:
 
       - name: Build for /myblog sub-path
         run: |
-          pnpm exec astro build --site https://ECYDW.github.io --base /myblog
-          # 搜索索引；失败不影响主站
+          pnpm exec astro build --site https://ecydw.github.io --base /myblog
+          # 搜索索引；失败不影响镜像站
           pnpm exec pagefind --site dist || true
           # _astro 以下划线开头，不加 .nojekyll 会被 Jekyll 忽略
           touch dist/.nojekyll
