@@ -3,6 +3,10 @@ import type { SiteConfig } from "../types/config";
 // 定义站点语言
 const SITE_LANG = "zh_CN"; // 语言代码，例如：'en', 'zh_CN', 'ja' 等。
 
+// 资源前缀：主站（Cloudflare）构建为 "/"，GitHub Pages 镜像（--base /myblog）构建为 "/myblog/"。
+// 配置文件里的图片路径是字符串，不会自动带 base，这里手动拼上，避免镜像站横幅图片 404。
+const BASE_PATH = import.meta.env?.BASE_URL ?? "/";
+
 export const siteConfig: SiteConfig = {
 	title: "Ecydw",
 	subtitle: "One love ecy website",
@@ -108,25 +112,25 @@ export const siteConfig: SiteConfig = {
 		// 支持单张图片或图片数组，当数组长度 > 1 时自动启用轮播
 		src: {
 			desktop: [
-				"/assets/desktop-banner/1.webp",
-				"/assets/desktop-banner/2.webp",
-				"/assets/desktop-banner/3.webp",
-				"/assets/desktop-banner/4.webp",
-				"/assets/desktop-banner/5.webp",
-				"/assets/desktop-banner/6.webp",
-				"/assets/desktop-banner/7.webp",
-				"/assets/desktop-banner/8.webp",
-				"/assets/desktop-banner/9.webp",
+				`${BASE_PATH}assets/desktop-banner/1.webp`,
+				`${BASE_PATH}assets/desktop-banner/2.webp`,
+				`${BASE_PATH}assets/desktop-banner/3.webp`,
+				`${BASE_PATH}assets/desktop-banner/4.webp`,
+				`${BASE_PATH}assets/desktop-banner/5.webp`,
+				`${BASE_PATH}assets/desktop-banner/6.webp`,
+				`${BASE_PATH}assets/desktop-banner/7.webp`,
+				`${BASE_PATH}assets/desktop-banner/8.webp`,
+				`${BASE_PATH}assets/desktop-banner/9.webp`,
 			], // 桌面横幅图片
 			mobile: [
-				"/assets/mobile-banner/1.webp",
-				"/assets/mobile-banner/2.webp",
-				"/assets/mobile-banner/3.webp",
-				"/assets/mobile-banner/4.webp",
-				"/assets/mobile-banner/5.webp",
-				"/assets/mobile-banner/6.webp",
-				"/assets/mobile-banner/7.webp",
-				"/assets/mobile-banner/8.webp",
+				`${BASE_PATH}assets/mobile-banner/1.webp`,
+				`${BASE_PATH}assets/mobile-banner/2.webp`,
+				`${BASE_PATH}assets/mobile-banner/3.webp`,
+				`${BASE_PATH}assets/mobile-banner/4.webp`,
+				`${BASE_PATH}assets/mobile-banner/5.webp`,
+				`${BASE_PATH}assets/mobile-banner/6.webp`,
+				`${BASE_PATH}assets/mobile-banner/7.webp`,
+				`${BASE_PATH}assets/mobile-banner/8.webp`,
 			], // 移动横幅图片
 		}, // 使用本地横幅图片
 
