@@ -3,4 +3,4 @@ Disallow: /
 Allow: /$
 Allow: /posts/
 
-Sitemap: https://ecydw.github.io/myblog/sitemap-index.xml
+Sitemap: https://543902.xyz/sitemap-index.xml
