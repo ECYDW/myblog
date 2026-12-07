@@ -47,6 +47,19 @@ jobs:
         env:
           NODE_ENV: production
 
+      # 主题里少数写死的根路径（如横幅 <img src="/assets/...">）不会自动带 base，
+      # 这里在产物里统一补上前缀，避免镜像站图片 404。
+      - name: Rewrite bare root paths to /myblog
+        run: |
+          set -e
+          find dist -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.xml' \) -print0 \
+            | xargs -0 sed -i \
+              -e 's|"/assets/|"/myblog/assets/|g' \
+              -e "s|'/assets/|'/myblog/assets/|g" \
+              -e 's|url(/assets/|url(/myblog/assets/|g' \
+              -e 's|https://ecydw.github.io/assets/|https://ecydw.github.io/myblog/assets/|g'
+          echo "剩余裸路径数量：$(grep -ro '/assets/' dist --include='*.html' | grep -v '/myblog/assets/' | wc -l)"
+
       - name: Deploy to gh-pages branch
         uses: JamesIves/github-pages-deploy-action@v4
         with:
