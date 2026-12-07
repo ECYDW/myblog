@@ -1,0 +1,55 @@
+name: Deploy Mirror to GitHub Pages
+
+# 镜像站专用：GitHub Pages 项目页地址是 https://ECYDW.github.io/myblog/
+# 资源必须带 /myblog 前缀，所以用 --base /myblog 单独构建一份，
+# 主站（Cloudflare / 543902.xyz）不经过这里，保持根路径构建。
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-gh-pages-mirror
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout your repository using git
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build for /myblog sub-path
+        run: |
+          pnpm exec astro build --site https://ECYDW.github.io --base /myblog
+          # 搜索索引；失败不影响主站
+          pnpm exec pagefind --site dist || true
+          # _astro 以下划线开头，不加 .nojekyll 会被 Jekyll 忽略
+          touch dist/.nojekyll
+        env:
+          NODE_ENV: production
+
+      - name: Deploy to gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+          clean: true
