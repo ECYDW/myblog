@@ -6,7 +6,7 @@ const SITE_LANG = "zh_CN"; // 语言代码，例如：'en', 'zh_CN', 'ja' 等。
 export const siteConfig: SiteConfig = {
 	title: "Ecydw",
 	subtitle: "One love ecy website",
-	siteURL: "https://ecydw.github.io/myblog/", // 请替换为你的站点URL，以斜杠结尾
+	siteURL: "https://543902.xyz/", // 站点部署在自定义域名根目录（Cloudflare），base 由本地址推导为 "/"
 	siteStartDate: "2026-06-11", // 站点开始运行日期，用于站点统计组件计算运行天数
 
 	lang: SITE_LANG,
